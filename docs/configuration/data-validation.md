@@ -67,6 +67,21 @@ FIELD_CHOICES = {
 }
 ```
 
+Some choice sets, such as port and cable types, are presented in groups. To add a new group, specify a two-tuple of the group's label and a list of its choices. Choices listed outside a group are appended without one:
+
+```python
+FIELD_CHOICES = {
+    'dcim.FrontPort.type+': (
+        ('Custom', [
+            {'value': 'acme-sma', 'label': 'ACME SMA'},
+        ]),
+    ),
+    'dcim.Cable.type+': (
+        {'value': 'acme-fiber', 'label': 'ACME Fiber'},
+    ),
+}
+```
+
 !!! info "New in NetBox v4.7"
     The dictionary-based format for declaring choices was introduced in NetBox v4.7. The tuple-based format remains supported, but will be deprecated in a future release and support for it will eventually be removed.
 
@@ -76,7 +91,9 @@ FIELD_CHOICES = {
 The following model fields support configurable choices:
 
 * `circuits.Circuit.status`
+* `dcim.Cable.type`
 * `dcim.Device.status`
+* `dcim.FrontPort.type` (shared by front ports, rear ports, and their templates)
 * `dcim.Location.status`
 * `dcim.Module.status`
 * `dcim.PowerFeed.status`

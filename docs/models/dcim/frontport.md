@@ -27,6 +27,9 @@ An alternative physical label identifying the port.
 
 The port's termination type.
 
+!!! tip
+    Additional port types may be defined by setting `FrontPort.type` under the [`FIELD_CHOICES`](../../configuration/data-validation.md#field_choices) configuration parameter. This choice set is shared by front ports, rear ports, and their templates.
+
 ### Positions
 
 The number of [rear port](./rearport.md) positions to which this front port maps. For a front port which passes through to a single rear port position, set this to `1`.

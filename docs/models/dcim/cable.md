@@ -40,6 +40,9 @@ When creating cables in bulk, each side accepts a comma-separated list of termin
 
 The cable's physical medium or classification.
 
+!!! tip
+    Additional cable types may be defined by setting `Cable.type` under the [`FIELD_CHOICES`](../../configuration/data-validation.md#field_choices) configuration parameter.
+
 ### Label
 
 An arbitrary label used to identify the cable.

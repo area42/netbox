@@ -30,6 +30,9 @@ An alternative physical label identifying the port.
 
 The port's termination type.
 
+!!! tip
+    Additional port types may be defined by setting `FrontPort.type` under the [`FIELD_CHOICES`](../../configuration/data-validation.md#field_choices) configuration parameter. This choice set is shared by front ports, rear ports, and their templates.
+
 ### Color
 
 The port's color (optional).

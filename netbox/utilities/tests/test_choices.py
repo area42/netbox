@@ -194,3 +194,23 @@ class FieldChoicesCaseInsensitiveTestCase(TestCase):
             self.assertEqual([tuple(c) for c in entries], [('new', 'New')])
             self.assertEqual(entries[0].description, 'A new thing')
             self.assertEqual(TestStatusChoices.colors, {'new': 'red'})
+
+    def test_extend_grouped_choices(self):
+        """Grouped choice sets may be extended with both ungrouped choices and new groups."""
+        config = {
+            'utilities.testtype+': [
+                {'value': 'flat', 'label': 'Flat'},
+                ('New Group', [{'value': 'grouped', 'label': 'Grouped'}]),
+            ],
+        }
+        with override_settings(FIELD_CHOICES=config):
+            class TestTypeChoices(ChoiceSet):
+                key = 'TestType'
+                CHOICES = [
+                    ('Stock', [Choice('stock', 'Stock')]),
+                ]
+
+            self.assertEqual(TestTypeChoices.values(), ['stock', 'flat', 'grouped'])
+            entries = list(TestTypeChoices)
+            self.assertEqual(entries[2][0], 'New Group')
+            self.assertEqual([tuple(c) for c in entries[2][1]], [('grouped', 'Grouped')])

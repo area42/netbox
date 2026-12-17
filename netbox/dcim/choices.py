@@ -1671,6 +1671,7 @@ class InterfacePoETypeChoices(ChoiceSet):
 #
 
 class PortTypeChoices(ChoiceSet):
+    key = 'FrontPort.type'
 
     TYPE_8P8C = '8p8c'
     TYPE_8P6C = '8p6c'
@@ -1736,7 +1737,7 @@ class PortTypeChoices(ChoiceSet):
     TYPE_USB_MICRO_AB = 'usb-micro-ab'
     TYPE_OTHER = 'other'
 
-    CHOICES = (
+    CHOICES = [
         (
             _('Copper'),
             (
@@ -1820,7 +1821,7 @@ class PortTypeChoices(ChoiceSet):
                 Choice(TYPE_OTHER, _('Other')),
             )
         )
-    )
+    ]
 
 
 #
@@ -1916,6 +1917,8 @@ class CableProfileChoices(ChoiceSet):
 
 
 class CableTypeChoices(ChoiceSet):
+    key = 'Cable.type'
+
     # Copper - Twisted Pair (UTP/STP)
     TYPE_CAT3 = 'cat3'
     TYPE_CAT5 = 'cat5'
@@ -1965,7 +1968,7 @@ class CableTypeChoices(ChoiceSet):
     # USB
     TYPE_USB = 'usb'
 
-    CHOICES = (
+    CHOICES = [
         (
             _('Copper - Twisted Pair (UTP/STP)'),
             (
@@ -2037,7 +2040,7 @@ class CableTypeChoices(ChoiceSet):
                 Choice(TYPE_USB, 'USB'),
             ),
         ),
-    )
+    ]
 
 
 class LinkStatusChoices(ChoiceSet):
